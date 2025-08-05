@@ -1,0 +1,254 @@
+/* Grid animada de fondo */
+.animated-grid {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.grid-pattern {
+    position: absolute;
+    top: -100px;
+    left: -100px;
+    width: calc(100vw + 200px);
+    height: calc(100vh + 200px);
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+    background-size: 50px 50px;
+    background-repeat: repeat;
+}
+
+.title-container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    min-height: 100vh;
+    padding-right: 5%;
+    position: relative;
+    top: -220px;
+}
+
+.title-image {
+    max-width: 500px;
+    height: auto;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.title-image-2 {
+    max-width: 450px;
+    height: auto;
+    margin-bottom: 20px;
+    position: relative;
+}
+
+.sun-image {
+    max-width: 400px;
+    height: auto;
+    position: fixed;
+    z-index: -1;
+}
+
+/* Responsive Design for Title Component */
+@media (max-width: 480px) {
+    .title-container {
+        padding-right: 3%;
+        top: -150px;
+        align-items: center;
+    }
+    
+    .title-image {
+        max-width: 280px;
+        margin-bottom: 15px;
+    }
+    
+    .title-image-2 {
+        max-width: 250px;
+        margin-bottom: 15px;
+    }
+    
+    .sun-image {
+        max-width: 200px;
+    }
+    
+    .grid-pattern {
+        background-size: 30px 30px;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .title-container {
+        padding-right: 4%;
+        top: -180px;
+        align-items: center;
+    }
+    
+    .title-image {
+        max-width: 350px;
+        margin-bottom: 18px;
+    }
+    
+    .title-image-2 {
+        max-width: 320px;
+        margin-bottom: 18px;
+    }
+    
+    .sun-image {
+        max-width: 250px;
+    }
+    
+    .grid-pattern {
+        background-size: 40px 40px;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .title-container {
+        padding-right: 4.5%;
+        top: -200px;
+    }
+    
+    .title-image {
+        max-width: 400px;
+        margin-bottom: 20px;
+    }
+    
+    .title-image-2 {
+        max-width: 370px;
+        margin-bottom: 20px;
+    }
+    
+    .sun-image {
+        max-width: 300px;
+    }
+}
+
+@media (min-width: 1025px) {
+    .title-container {
+        padding-right: 5%;
+        top: -220px;
+    }
+    
+    .title-image {
+        max-width: 500px;
+        margin-bottom: 20px;
+    }
+    
+    .title-image-2 {
+        max-width: 450px;
+        margin-bottom: 20px;
+    }
+    
+    .sun-image {
+        max-width: 400px;
+    }
+}
+
+/* Landscape orientation adjustments */
+@media (max-width: 768px) and (orientation: landscape) {
+    .title-container {
+        padding-right: 2%;
+        top: -100px;
+        min-height: 80vh;
+    }
+    
+    .title-image {
+        max-width: 200px;
+        margin-bottom: 10px;
+    }
+    
+    .title-image-2 {
+        max-width: 180px;
+        margin-bottom: 10px;
+    }
+    
+    .sun-image {
+        max-width: 150px;
+    }
+    
+    .grid-pattern {
+        background-size: 25px 25px;
+    }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .title-image,
+    .title-image-2,
+    .sun-image {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+}
+
+/* Ensure proper scaling on all devices */
+.title-image,
+.title-image-2,
+.sun-image {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Touch-friendly improvements for mobile */
+@media (max-width: 768px) {
+    .title-container {
+        pointer-events: auto;
+    }
+}
+
+/* Ensure proper viewport handling */
+@media (max-width: 480px) {
+    .animated-grid {
+        width: 100vw;
+        height: 100vh;
+    }
+    
+    .grid-pattern {
+        width: calc(100vw + 100px);
+        height: calc(100vh + 100px);
+    }
+}
+
+/* Reduce motion for users who prefer it */
+@media (prefers-reduced-motion: reduce) {
+    .grid-pattern {
+        animation: none;
+    }
+    
+    .title-image,
+    .title-image-2,
+    .sun-image {
+        transition: none;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .grid-pattern {
+        background-image: 
+            linear-gradient(rgba(255, 255, 255, 0.3) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.3) 1px, transparent 1px);
+    }
+}
+
+/* Improve performance on mobile */
+@media (max-width: 768px) {
+    .animated-grid {
+        will-change: auto;
+    }
+    
+    .grid-pattern {
+        will-change: auto;
+    }
+    
+    .title-container {
+        will-change: auto;
+    }
+}

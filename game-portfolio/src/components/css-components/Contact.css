@@ -1,0 +1,557 @@
+.contact-link {
+    text-decoration: none;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 25px;
+    border: 1px solid rgba(255, 0, 255, 0.3);
+    transition: all 0.3s ease;
+    min-width: 150px;
+    justify-content: center;
+    text-align: center;
+    max-width: 120px;
+}
+
+a:hover {
+    background: rgba(255, 0, 255, 0.1);
+    border-color: #00ffff;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+.contact-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    width: 100vw;
+    background: linear-gradient(135deg, #000428 0%, #004e92 50%, #ff0080 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.palm-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    opacity: 0.3;
+}
+
+.palm-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: hue-rotate(180deg) brightness(0.8);
+}
+
+.sun-container {
+    position: absolute;
+    top: 20px;
+    right: 50px;
+    z-index: 2;
+    animation: sunPulse 3s ease-in-out infinite;
+}
+
+.sun-container img {
+    width: 80px;
+    height: 80px;
+    filter: drop-shadow(0 0 20px rgba(255, 255, 0, 0.8));
+}
+
+@keyframes sunPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.contact-content {
+    position: relative;
+    z-index: 3;
+    max-width: 800px;
+    width: 90%;
+    text-align: center;
+    color: white;
+}
+
+.contact-header {
+    margin-bottom: 3rem;
+}
+
+.contact-title {
+    font-size: 4rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    text-shadow: 0 0 20px rgba(255, 0, 255, 0.8), 0 0 40px rgba(0, 255, 255, 0.6);
+    background: linear-gradient(45deg, #ff00ff, #00ffff, #ff00ff);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: titleGlow 3s ease infinite;
+    letter-spacing: 0.2em;
+}
+
+@keyframes titleGlow {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.title-underline {
+    width: 200px;
+    height: 3px;
+    background: linear-gradient(90deg, #ff00ff, #00ffff);
+    margin: 0 auto 1rem;
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.8);
+    animation: underlinePulse 2s ease-in-out infinite;
+}
+
+@keyframes underlinePulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+.contact-subtitle {
+    font-size: 1.3rem;
+    opacity: 0.9;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.contact-info {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+}
+
+.info-icon {
+    font-size: 1.2rem;
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.5));
+}
+
+.info-item span {
+    font-size: 0.9rem;
+    color: white;
+    text-shadow: 0 0 5px rgba(255, 255, 255, 0.3);
+}
+
+.info-item a {
+    text-decoration: none;
+    color: white;
+}
+
+/* Animaciones de entrada */
+.contact-content {
+    animation: fadeInUp 1s ease forwards;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design for Contact Component */
+@media (max-width: 480px) {
+    .contact-container {
+        height: 100vh;
+        padding: 1rem;
+    }
+    
+    .contact-content {
+        width: 95%;
+        max-width: 100%;
+    }
+    
+    .contact-header {
+        margin-bottom: 2rem;
+    }
+    
+    .contact-title {
+        font-size: 2rem;
+        letter-spacing: 0.1em;
+        margin-bottom: 0.8rem;
+    }
+    
+    .title-underline {
+        width: 120px;
+        height: 2px;
+        margin: 0 auto 0.8rem;
+    }
+    
+    .contact-subtitle {
+        font-size: 1rem;
+    }
+    
+    .contact-info {
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 1.5rem;
+    }
+    
+    .info-item {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.8rem;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        border: 1px solid rgba(255, 0, 255, 0.3);
+    }
+    
+    .info-icon {
+        font-size: 1rem;
+    }
+    
+    .info-item span {
+        font-size: 0.8rem;
+    }
+    
+    .sun-container {
+        top: 10px;
+        right: 20px;
+    }
+    
+    .sun-container img {
+        width: 50px;
+        height: 50px;
+    }
+    
+    .contact-link {
+        min-width: 120px;
+        max-width: 100px;
+        padding: 0.8rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .contact-container {
+        padding: 1.5rem;
+    }
+    
+    .contact-content {
+        width: 92%;
+    }
+    
+    .contact-title {
+        font-size: 2.5rem;
+        letter-spacing: 0.15em;
+    }
+    
+    .title-underline {
+        width: 150px;
+        height: 2.5px;
+    }
+    
+    .contact-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .contact-info {
+        gap: 1.5rem;
+        margin-top: 1.8rem;
+    }
+    
+    .info-item {
+        padding: 1rem;
+        border-radius: 12px;
+    }
+    
+    .info-icon {
+        font-size: 1.1rem;
+    }
+    
+    .info-item span {
+        font-size: 0.85rem;
+    }
+    
+    .sun-container {
+        top: 15px;
+        right: 30px;
+    }
+    
+    .sun-container img {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .contact-link {
+        min-width: 130px;
+        max-width: 110px;
+        padding: 0.7rem 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .contact-container {
+        padding: 2rem;
+    }
+    
+    .contact-content {
+        width: 90%;
+        max-width: 700px;
+    }
+    
+    .contact-title {
+        font-size: 3rem;
+    }
+    
+    .title-underline {
+        width: 180px;
+    }
+    
+    .contact-subtitle {
+        font-size: 1.2rem;
+    }
+    
+    .contact-info {
+        gap: 2rem;
+    }
+    
+    .sun-container {
+        top: 20px;
+        right: 40px;
+    }
+    
+    .sun-container img {
+        width: 70px;
+        height: 70px;
+    }
+}
+
+@media (min-width: 1025px) {
+    .contact-container {
+        padding: 2rem;
+    }
+    
+    .contact-content {
+        width: 90%;
+        max-width: 800px;
+    }
+    
+    .contact-title {
+        font-size: 4rem;
+    }
+    
+    .title-underline {
+        width: 200px;
+    }
+    
+    .contact-subtitle {
+        font-size: 1.3rem;
+    }
+    
+    .contact-info {
+        gap: 2rem;
+    }
+    
+    .sun-container {
+        top: 20px;
+        right: 50px;
+    }
+    
+    .sun-container img {
+        width: 80px;
+        height: 80px;
+    }
+}
+
+/* Landscape orientation adjustments */
+@media (max-width: 768px) and (orientation: landscape) {
+    .contact-container {
+        height: 100vh;
+        padding: 0.8rem;
+    }
+    
+    .contact-header {
+        margin-bottom: 1.5rem;
+    }
+    
+    .contact-title {
+        font-size: 1.8rem;
+        margin-bottom: 0.5rem;
+        letter-spacing: 0.1em;
+    }
+    
+    .title-underline {
+        width: 100px;
+        height: 2px;
+        margin: 0 auto 0.5rem;
+    }
+    
+    .contact-subtitle {
+        font-size: 0.9rem;
+    }
+    
+    .contact-info {
+        flex-direction: row;
+        gap: 1rem;
+        margin-top: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    
+    .info-item {
+        padding: 0.6rem 1rem;
+        border-radius: 8px;
+    }
+    
+    .info-icon {
+        font-size: 0.9rem;
+    }
+    
+    .info-item span {
+        font-size: 0.75rem;
+    }
+    
+    .sun-container {
+        top: 8px;
+        right: 15px;
+    }
+    
+    .sun-container img {
+        width: 40px;
+        height: 40px;
+    }
+    
+    .contact-link {
+        min-width: 100px;
+        max-width: 90px;
+        padding: 0.6rem 0.8rem;
+        font-size: 0.8rem;
+    }
+}
+
+/* Touch-friendly improvements for mobile */
+@media (max-width: 768px) {
+    .contact-link {
+        min-height: 44px;
+        min-width: 44px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    .info-item {
+        min-height: 44px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+    
+    .info-item:hover {
+        background: rgba(255, 0, 255, 0.1);
+        border-color: rgba(0, 255, 255, 0.5);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(255, 0, 255, 0.3);
+    }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+    .palm-container img,
+    .sun-container img {
+        image-rendering: -webkit-optimize-contrast;
+        image-rendering: crisp-edges;
+    }
+}
+
+/* Ensure proper scaling on all devices */
+.palm-container img,
+.sun-container img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* Additional responsive improvements */
+@media (max-width: 480px) {
+    .contact-container {
+        background-attachment: scroll;
+    }
+    
+    .palm-container {
+        opacity: 0.2;
+    }
+    
+    .sun-container {
+        opacity: 0.8;
+    }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+    .contact-container {
+        background-attachment: scroll;
+    }
+    
+    .palm-container {
+        opacity: 0.25;
+    }
+    
+    .sun-container {
+        opacity: 0.9;
+    }
+}
+
+/* Improve performance on mobile */
+@media (max-width: 768px) {
+    .contact-container {
+        will-change: auto;
+    }
+    
+    .palm-container img,
+    .sun-container img {
+        will-change: auto;
+    }
+    
+    /* Reduce motion for users who prefer it */
+    @media (prefers-reduced-motion: reduce) {
+        .contact-title,
+        .title-underline,
+        .sun-container {
+            animation: none;
+            transition: none;
+        }
+    }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .contact-container {
+        background: linear-gradient(135deg, #000428 0%, #004e92 50%, #ff0080 100%);
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .contact-title {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+    }
+    
+    .contact-link {
+        border: 2px solid currentColor;
+    }
+    
+    .info-item {
+        border: 2px solid currentColor;
+    }
+}
+
+/* Efectos retrowave adicionales */
+.retrowave-lines {
+    filter: blur(0.5px);
+}
+
